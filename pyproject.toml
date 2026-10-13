@@ -2,7 +2,7 @@
 # Copyright (c) Contributors to the OpenEXR Project.
 
 [build-system]
-requires = ["scikit-build-core==0.12.2"]
+requires = ["scikit-build-core==1.1.1"]
 build-backend = "scikit_build_core.build"
 
 [project]
@@ -27,7 +27,7 @@ wheel.expand-macos-universal-tags = true
 sdist.exclude = [".github", "share", "website"]
 
 # Only build the imath module (cmake --build --target imath_module).
-cmake.targets = ["imath_module"]
+build.targets = ["imath_module"]
 # Only install the "python" component (cmake --install --component python).
 # This makes sure that only files marked as "python" component are installed.
 install.components = ["python"]
