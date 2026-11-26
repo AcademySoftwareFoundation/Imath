@@ -730,8 +730,7 @@ testMatrix ()
 
         IMATH_NAMESPACE::V4d  a (1, 2, 3, 4);
         IMATH_NAMESPACE::V4d  b (5, 6, 7, 8);
-        IMATH_NAMESPACE::M44d p =
-            IMATH_NAMESPACE::outerProduct (a, b);
+        IMATH_NAMESPACE::M44d p = IMATH_NAMESPACE::outer (a, b);
 
         for (int i = 0; i < 4; i++)
         {
@@ -740,6 +739,49 @@ testMatrix ()
                 assert (p[i][j] == a[i] * b[j]);
             }
         }
+    }
+    {
+        IMATH_NAMESPACE::V4f  a (1, 2, 3, 4);
+        IMATH_NAMESPACE::V4f  b (5, 6, 7, 8);
+        IMATH_NAMESPACE::M44f p = IMATH_NAMESPACE::outer (a, b);
+
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                assert (p[i][j] == a[i] * b[j]);
+            }
+        }
+    }
+
+    // outer of two 3D vectors matches outerProduct
+    {
+        IMATH_NAMESPACE::V3d  a (1, 2, 3);
+        IMATH_NAMESPACE::V3d  b (4, 5, 6);
+        IMATH_NAMESPACE::M33d p = IMATH_NAMESPACE::outer (a, b);
+
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                assert (p[i][j] == a[i] * b[j]);
+            }
+        }
+        assert (p == IMATH_NAMESPACE::outerProduct (a, b));
+    }
+    {
+        IMATH_NAMESPACE::V3f  a (1, 2, 3);
+        IMATH_NAMESPACE::V3f  b (4, 5, 6);
+        IMATH_NAMESPACE::M33f p = IMATH_NAMESPACE::outer (a, b);
+
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                assert (p[i][j] == a[i] * b[j]);
+            }
+        }
+        assert (p == IMATH_NAMESPACE::outerProduct (a, b));
     }
 
     // Determinants (by building a random singular value decomposition)
