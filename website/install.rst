@@ -33,6 +33,13 @@ To install via ``yum`` on RHEL/CentOS:
     % sudo yum makecache
     % sudo yum install imath
 
+To install via ``zypper`` on SLES/openSUSE:
+
+.. code-block::
+
+    % sudo zypper refresh
+    % sudo zypper install Imath-devel
+
 To install via ``apt-get`` on Ubuntu:
 
 .. code-block::
@@ -331,6 +338,17 @@ On Debian/Ubuntu Linux:
 .. code-block::
 
     % apt-get install doxygen python3-sphinx
+
+On openSUSE Linux:
+
+.. code-block::
+
+    % zypper install doxygen python3-Sphinx
+
+Then install the Python dependencies and build the website:
+
+.. code-block::
+
     % pip3 install breathe
     % pip3 install pydata-sphinx-theme
 
