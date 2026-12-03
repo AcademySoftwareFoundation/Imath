@@ -372,17 +372,17 @@ testTinySVDImp ()
         0,
         0,
         1);
-    testTinySVD_4x4<T> (outerProduct (
+    testTinySVD_4x4<T> (outer (
         IMATH_NAMESPACE::Vec4<T> (100, T(1e-5), 0, 0),
         IMATH_NAMESPACE::Vec4<T> (100, T(1e-5), 0, 0)));
-    testTinySVD_4x4<T> (outerProduct (
+    testTinySVD_4x4<T> (outer (
         IMATH_NAMESPACE::Vec4<T> (245, 20, 1, T(0.5)),
         IMATH_NAMESPACE::Vec4<T> (256, 300, 20, 10)));
     testTinySVD_4x4<T> (
-        outerProduct (
+        outer (
             IMATH_NAMESPACE::Vec4<T> (245, 20, 1, T(0.5)),
             IMATH_NAMESPACE::Vec4<T> (256, 300, 20, 10)) +
-        outerProduct (
+        outer (
             IMATH_NAMESPACE::Vec4<T> (30, 10, 10, 10),
             IMATH_NAMESPACE::Vec4<T> (1, 2, 3, 3)));
 }

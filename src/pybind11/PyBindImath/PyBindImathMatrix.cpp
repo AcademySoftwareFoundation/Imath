@@ -364,6 +364,7 @@ register_matrix33(py::module& module, const char * name)
         .def("extractScaling", [](const Matrix& self, Vec2<T> &dst, int exc) { extractScaling(self, dst, exc); }, py::arg("dst"), py::arg("exc") = 1)
 
         .def("outerProduct", [](Matrix& self, Vec3<T>& a, Vec3<T>& b) { self = outerProduct(a, b); })
+        .def("outer", [](Matrix& self, Vec3<T>& a, Vec3<T>& b) { self = outer(a, b); })
         .def("extractScalingAndShear", [](Matrix& self, Vec2<T> &dstScl, Vec2<T> &dstShr, int exc)
             {
                 T dstShrTmp;
@@ -491,6 +492,7 @@ register_matrix44(py::module& module, const char * name)
         .def("extractScaling", [](const Matrix& self, Vec &dst, int exc) { extractScaling(self, dst, exc); }, py::arg("dst"), py::arg("exc") = 1)
 
         .def("outerProduct", [](Matrix& self, Vec4<T>& a, Vec4<T>& b) { self = outerProduct(a, b); })
+        .def("outer", [](Matrix& self, Vec4<T>& a, Vec4<T>& b) { self = outer(a, b); })
         .def("extractScalingAndShear", [](Matrix& self, Vec &dstScl, Vec &dstShr, int exc)
             {
                 extractScalingAndShear(self, dstScl, dstShr, exc);

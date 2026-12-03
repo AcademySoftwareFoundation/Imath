@@ -5665,6 +5665,21 @@ def testM33x (Mat, Vec, Vec3):
         for j in range(3):
             assert p[i][j] == a[i]*b[j]
 
+    # outer of two 3D vectors: M[i][j] = a[i]*b[j]
+
+    a = Vec3(1,2,3)
+    b = Vec3(4,5,6)
+    p = Mat()
+    q = Mat()
+
+    p.outer(a,b)
+    for i in range(3):
+        for j in range(3):
+            assert p[i][j] == a[i]*b[j]
+
+    q.outerProduct(a,b)
+    assert p == q
+
     print ("ok")
     return
 
@@ -6427,6 +6442,19 @@ def testM44x (Mat, Vec):
     assert a.minorOf(3,1) == a.fastMinor(0,1,2,0,2,3)
     assert a.minorOf(3,2) == a.fastMinor(0,1,2,0,1,3)
     assert a.minorOf(3,3) == a.fastMinor(0,1,2,0,1,2)
+
+    # outer of two 4D vectors: M[i][j] = a[i]*b[j]
+    # (all 16 entries, including the W column)
+
+    Vec4 = V4f if Mat is M44f else V4d
+    a = Vec4(1,2,3,4)
+    b = Vec4(5,6,7,8)
+    p = Mat()
+
+    p.outer(a,b)
+    for i in range(4):
+        for j in range(4):
+            assert p[i][j] == a[i]*b[j]
 
     print ("ok")
     return

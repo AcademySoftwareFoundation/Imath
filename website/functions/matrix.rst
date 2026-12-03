@@ -45,6 +45,8 @@ Functions that operate on matrices
 
 .. doxygenfunction:: outerProduct(const Vec4<T>& a, const Vec4<T>& b)
 
+.. doxygenfunction:: outer(const Vec4<T>& a, const Vec4<T>& b)
+
 .. doxygenfunction:: rotationMatrix(const Vec3<T>& fromDirection, const Vec3<T>& toDirection)                     
 
 .. doxygenfunction:: rotationMatrixWithUpDir(const Vec3<T>& fromDir, const Vec3<T>& toDir, const Vec3<T>& upDir)
@@ -80,6 +82,8 @@ Functions that operate on matrices
 .. doxygenfunction:: checkForZeroScaleInRow(const T& scl, const Vec2<T>& row, bool exc)
 
 .. doxygenfunction:: outerProduct(const Vec3<T>& a, const Vec3<T>& b)
+
+.. doxygenfunction:: outer(const Vec3<T>& a, const Vec3<T>& b)
 
 .. doxygenfunction:: procrustesRotationAndTranslation(const Vec3<T>* A, const Vec3<T>* B, const T* weights, const size_t numPoints, const bool doScaling)
 
