@@ -1888,6 +1888,37 @@ testList.append (('testFun',testFun))
 
 
 # -------------------------------------------------------------------------
+# Tests for base type limits
+
+def testBaseTypeLimitsx (Class, lowest, maximum, smallest, epsilon):
+    assert Class.baseTypeLowest() == lowest, Class.__name__ + ".baseTypeLowest"
+    assert Class.baseTypeMax() == maximum, Class.__name__ + ".baseTypeMax"
+    assert Class.baseTypeSmallest() == smallest, Class.__name__ + ".baseTypeSmallest"
+    assert Class.baseTypeEpsilon() == epsilon, Class.__name__ + ".baseTypeEpsilon"
+
+def testBaseTypeLimits ():
+    shortLowest = -(2**15)
+    int64Lowest = -(2**63)
+
+    # For integer types, numeric_limits::min() equals lowest().
+    cases = (
+        ((V2s, V3s, V4s), (shortLowest, -shortLowest - 1, shortLowest, 0)),
+        ((V2i, V3i, V4i), (INT_LOWEST, INT_MAX, INT_MIN, INT_EPS)),
+        ((V2i64, V3i64, V4i64), (int64Lowest, -int64Lowest - 1, int64Lowest, 0)),
+        ((V3c, V4c, Color3c, Color4c), (0, 2**8 - 1, 0, 0)),
+        ((V2f, V3f, V4f, M22f, M33f, M44f, Color3f, Color4f, Shear6f),
+         (FLT_LOWEST, FLT_MAX, FLT_MIN, FLT_EPS)),
+        ((V2d, V3d, V4d, M22d, M33d, M44d, Shear6d),
+         (DBL_LOWEST, DBL_MAX, DBL_MIN, DBL_EPS)),
+    )
+    for classes, limits in cases:
+        for cls in classes:
+            testBaseTypeLimitsx (cls, *limits)
+
+testList.append (('testBaseTypeLimits',testBaseTypeLimits))
+
+
+# -------------------------------------------------------------------------
 # Tests for V2x
 
 def testV2x (Vec):
