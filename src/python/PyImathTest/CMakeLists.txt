@@ -69,8 +69,13 @@ target_link_libraries(PyImathTestC
 
 # Test of the exported PyImath C++ API
 
-add_test(NAME PyImath.PyImathTestC COMMAND $<TARGET_FILE:PyImathTestC>)
-set_tests_properties(PyImath.PyImathTestC PROPERTIES ENVIRONMENT PYTHONPATH=$<TARGET_FILE_DIR:${PYIMATH_MODULE}>)
+# In the standalone project the imath module and PyImath library are
+# not targets, so no tests are registered; the CI step runs the
+# executable directly with PYTHONPATH and PATH set.
+if(TARGET ${PYIMATH_MODULE})
+  add_test(NAME PyImath.PyImathTestC COMMAND $<TARGET_FILE:PyImathTestC>)
+  set_tests_properties(PyImath.PyImathTestC PROPERTIES ENVIRONMENT PYTHONPATH=$<TARGET_FILE_DIR:${PYIMATH_MODULE}>)
+endif()
 
 target_include_directories(PyImathTestC PUBLIC ${Python3_INCLUDE_DIRS} ${Boost_INCLUDE_DIRS})
 
@@ -83,12 +88,14 @@ endif()
 # Test of the python API.  Execute the test by invoking python
 # with the script as an argument, with PATH and PYTHONPATH set properly.
   
-add_test(NAME PyImath.PyImathTest
-  COMMAND ${CMAKE_COMMAND} -E env
-          "PYTHONPATH=$<TARGET_FILE_DIR:${PYIMATH_MODULE}>"
-          "PATH=$<TARGET_FILE_DIR:${PYIMATH_LIBRARY}>:$ENV{PATH}"
-          ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pyImathTest.py
-)
+if(TARGET ${PYIMATH_MODULE} AND TARGET ${PYIMATH_LIBRARY})
+  add_test(NAME PyImath.PyImathTest
+    COMMAND ${CMAKE_COMMAND} -E env
+            "PYTHONPATH=$<TARGET_FILE_DIR:${PYIMATH_MODULE}>"
+            "PATH=$<TARGET_FILE_DIR:${PYIMATH_LIBRARY}>:$ENV{PATH}"
+            ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pyImathTest.py
+  )
+endif()
 
 #
 # disable the self-assig warnings:

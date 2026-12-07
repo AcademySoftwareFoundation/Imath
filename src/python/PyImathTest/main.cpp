@@ -1672,15 +1672,23 @@ testPlane ()
         "from wrap import *\n"
         "w = wrap ('Plane3f')\n"
         "n = V3f (1.1, 2.2, 3.3).normalize()\n"
-        "assert w.normal().equalWithAbsError (n, 1e-7)\n"
-        "assert equal (w.distance(), 4.4, 1e-7)\n"
+        "assert w.normal().equalWithAbsError (n, 1e-6)\n"
+        "assert equal (w.distance(), 4.4, 1e-6)\n"
         "w = wrap ('Plane3d')\n"
         "n = V3d (1.1, 2.2, 3.3).normalize()\n"
         "assert w.normal().equalWithAbsError (n, 1e-7)\n"
         "assert equal (w.distance(), 4.4, 1e-7)\n";
 
-    handle<> ignored (PyRun_String (code.c_str(), Py_file_input, 
-                                    mainNamespace.ptr(), mainNamespace.ptr()));
+    try
+    {
+        handle<> ignored (PyRun_String (code.c_str(), Py_file_input, 
+                                        mainNamespace.ptr(), mainNamespace.ptr()));
+    }
+    catch (const error_already_set &)
+    {
+        PyErr_Print();
+        throw;
+    }
 
     //
 

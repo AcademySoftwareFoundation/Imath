@@ -441,7 +441,7 @@ jobs:
           set -x
           export PATH="$IMATH_PATH:$PATH"
           export PYTHONPATH=$PYTHON_INSTALL_DIR
-          $CTEST -T Test -C ${{ inputs.build-type }} --test-dir $BUILD_DIR --timeout 7200 --output-on-failure -VV
+          (cd $BUILD_DIR && $CTEST -T Test -C ${{ inputs.build-type }} --timeout 7200 --output-on-failure -VV)
         shell: bash
 
       - name: Test (msys2)
@@ -451,7 +451,7 @@ jobs:
           set -x
           export PATH="$IMATH_PATH:$PATH"
           export PYTHONPATH=$PYTHON_INSTALL_DIR
-          $CTEST -T Test -C ${{ inputs.build-type }} --test-dir $BUILD_DIR --timeout 7200 --output-on-failure -VV
+          (cd $BUILD_DIR && $CTEST -T Test -C ${{ inputs.build-type }} --timeout 7200 --output-on-failure -VV)
         shell: msys2 {0}
 
       - name: Prepare install_manifest
