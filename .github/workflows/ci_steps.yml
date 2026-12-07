@@ -106,7 +106,7 @@ jobs:
 
       - name: Install MSYS2 ${{ inputs.msystem }}
         if: inputs.msystem != ''
-        uses: msys2/setup-msys2@66cd2cce69caa17b53920067426061ca1de3a884 # v2.32.0
+        uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
         with:
           msystem: ${{ inputs.msystem }}
           update: true
@@ -441,7 +441,7 @@ jobs:
           set -x
           export PATH="$IMATH_PATH:$PATH"
           export PYTHONPATH=$PYTHON_INSTALL_DIR
-          $CTEST -T Test -C ${{ inputs.build-type }} --test-dir $BUILD_DIR --timeout 7200 --output-on-failure -VV
+          (cd $BUILD_DIR && $CTEST -T Test -C ${{ inputs.build-type }} --timeout 7200 --output-on-failure -VV)
         shell: bash
 
       - name: Test (msys2)
@@ -451,7 +451,7 @@ jobs:
           set -x
           export PATH="$IMATH_PATH:$PATH"
           export PYTHONPATH=$PYTHON_INSTALL_DIR
-          $CTEST -T Test -C ${{ inputs.build-type }} --test-dir $BUILD_DIR --timeout 7200 --output-on-failure -VV
+          (cd $BUILD_DIR && $CTEST -T Test -C ${{ inputs.build-type }} --timeout 7200 --output-on-failure -VV)
         shell: msys2 {0}
 
       - name: Prepare install_manifest
@@ -473,7 +473,7 @@ jobs:
 
       - name: Upload install_manifest.txt
         # Upload the manifest to make it possible to download for inspection and debugging
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ env.INSTALL_MANIFEST }}
           path: ${{ env.INSTALL_MANIFEST_PATH }}

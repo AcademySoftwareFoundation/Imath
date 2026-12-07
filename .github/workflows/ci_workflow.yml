@@ -148,10 +148,6 @@ jobs:
             label: macos-15-intel
             os: macos-15-intel
 
-          - build: 6
-            label: macos-14
-            os: macos-14
-
           - build: 7
             label: Apple Frameworks
             IMATH_BUILD_APPLE_FRAMEWORKS: 'ON'
