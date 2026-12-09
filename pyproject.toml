@@ -56,6 +56,7 @@ CMAKE_POSITION_INDEPENDENT_CODE = 'ON'
 CMAKE_VERBOSE_MAKEFILE = 'ON'
 
 [tool.cibuildwheel]
+test-requires = ["numpy"]
 test-command = [
   "python {package}/src/python/PyImathTest/pyImathTest.py",
   "python {package}/src/python/PyImathPythonTest/RunTests.py {package}/src/python/PyImathPythonTest",

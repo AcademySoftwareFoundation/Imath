@@ -33,6 +33,7 @@ from math import sqrt, pi, sin, cos
 import math
 import string, traceback
 import random
+import numpy as np
 
 testList = []
 
@@ -1890,6 +1891,8 @@ testList.append (('testFun',testFun))
 # -------------------------------------------------------------------------
 # Tests for base type limits
 
+UCHAR_MAX = np.iinfo(np.uint8).max
+
 def testBaseTypeLimitsx (Class, lowest, maximum, smallest, epsilon):
     assert Class.baseTypeLowest() == lowest, Class.__name__ + ".baseTypeLowest"
     assert Class.baseTypeMax() == maximum, Class.__name__ + ".baseTypeMax"
@@ -1897,15 +1900,15 @@ def testBaseTypeLimitsx (Class, lowest, maximum, smallest, epsilon):
     assert Class.baseTypeEpsilon() == epsilon, Class.__name__ + ".baseTypeEpsilon"
 
 def testBaseTypeLimits ():
-    shortLowest = -(2**15)
-    int64Lowest = -(2**63)
+    short = np.iinfo(np.int16)
+    int64 = np.iinfo(np.int64)
 
     # For integer types, numeric_limits::min() equals lowest().
     cases = (
-        ((V2s, V3s, V4s), (shortLowest, -shortLowest - 1, shortLowest, 0)),
+        ((V2s, V3s, V4s), (short.min, short.max, short.min, 0)),
         ((V2i, V3i, V4i), (INT_LOWEST, INT_MAX, INT_MIN, INT_EPS)),
-        ((V2i64, V3i64, V4i64), (int64Lowest, -int64Lowest - 1, int64Lowest, 0)),
-        ((V3c, V4c, Color3c, Color4c), (0, 2**8 - 1, 0, 0)),
+        ((V2i64, V3i64, V4i64), (int64.min, int64.max, int64.min, 0)),
+        ((V3c, V4c, Color3c, Color4c), (0, UCHAR_MAX, 0, 0)),
         ((V2f, V3f, V4f, M22f, M33f, M44f, Color3f, Color4f, Shear6f),
          (FLT_LOWEST, FLT_MAX, FLT_MIN, FLT_EPS)),
         ((V2d, V3d, V4d, M22d, M33d, M44d, Shear6d),
