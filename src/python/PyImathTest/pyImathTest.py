@@ -33,7 +33,7 @@ from math import sqrt, pi, sin, cos
 import math
 import string, traceback
 import random
-import numpy as np
+import ctypes
 
 testList = []
 
@@ -1891,7 +1891,15 @@ testList.append (('testFun',testFun))
 # -------------------------------------------------------------------------
 # Tests for base type limits
 
-UCHAR_MAX = np.iinfo(np.uint8).max
+def signedLimits (unsignedType):
+    # Converting -1 to an unsigned type sets all bits. Drop the sign bit
+    # to get the corresponding signed maximum.
+    maximum = unsignedType(-1).value >> 1
+    return -maximum - 1, maximum
+
+SHRT_MIN, SHRT_MAX = signedLimits (ctypes.c_ushort)
+INT64_MIN, INT64_MAX = signedLimits (ctypes.c_uint64)
+UCHAR_MAX = ctypes.c_ubyte(-1).value
 
 def testBaseTypeLimitsx (Class, lowest, maximum, smallest, epsilon):
     assert Class.baseTypeLowest() == lowest, Class.__name__ + ".baseTypeLowest"
@@ -1900,14 +1908,11 @@ def testBaseTypeLimitsx (Class, lowest, maximum, smallest, epsilon):
     assert Class.baseTypeEpsilon() == epsilon, Class.__name__ + ".baseTypeEpsilon"
 
 def testBaseTypeLimits ():
-    short = np.iinfo(np.int16)
-    int64 = np.iinfo(np.int64)
-
     # For integer types, numeric_limits::min() equals lowest().
     cases = (
-        ((V2s, V3s, V4s), (short.min, short.max, short.min, 0)),
+        ((V2s, V3s, V4s), (SHRT_MIN, SHRT_MAX, SHRT_MIN, 0)),
         ((V2i, V3i, V4i), (INT_LOWEST, INT_MAX, INT_MIN, INT_EPS)),
-        ((V2i64, V3i64, V4i64), (int64.min, int64.max, int64.min, 0)),
+        ((V2i64, V3i64, V4i64), (INT64_MIN, INT64_MAX, INT64_MIN, 0)),
         ((V3c, V4c, Color3c, Color4c), (0, UCHAR_MAX, 0, 0)),
         ((V2f, V3f, V4f, M22f, M33f, M44f, Color3f, Color4f, Shear6f),
          (FLT_LOWEST, FLT_MAX, FLT_MIN, FLT_EPS)),
