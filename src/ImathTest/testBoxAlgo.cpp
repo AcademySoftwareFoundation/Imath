@@ -829,6 +829,11 @@ boxMatrixTransform ()
     assert (b21 == b2);
     assert (b31 == b3);
 
+    // The output may also be the input.
+    Box3f inPlace = b1;
+    transform (inPlace, M, inPlace);
+    assert (inPlace == b2);
+
     M[0][3] = 1;
     M[1][3] = 2;
     M[2][3] = 3;
@@ -836,7 +841,8 @@ boxMatrixTransform ()
 
     Box3f b5 = transform (b1, M);
     Box3f b6 = transformSimple (b1, M);
-    Box3f b51;
+    // A previous result must not enlarge the projected box.
+    Box3f b51 = b1;
 
     transform (b1, M, b51);
 
@@ -856,6 +862,11 @@ boxMatrixTransform ()
     assert (b8.isInfinite() && !b8.isEmpty());
     affineTransform (b8, M, r);
     assert (r.isInfinite());
+
+    transform (b7, M, r);
+    assert (r.isEmpty ());
+    transform (b8, M, r);
+    assert (r.isInfinite ());
 }
 
 void
