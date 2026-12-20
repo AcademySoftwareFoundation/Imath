@@ -185,6 +185,11 @@ testRoots ()
     solve (3, -3, 1, -1, 1, 1, 0, 0);    // real solutions: 1
     solve (2, 0, -24, -32, 2, 4, -2, 0); // real solutions: 4, -2
     solve (1, 0, 0, 0, 1, 0, 0, 0);      // real solutions: 0
+    // Avoid cancellation in the real root when the linear term is small.
+    solve (1, 0, 0, 8, 1, -2, 0, 0);
+    solve (1, 0, 0, -8, 1, 2, 0, 0);
+    solve (1, 0, 1e-10, 1, 1, -0.9999999999666667, 0, 0);
+    solve (1, 0, -1e-10, 1, 1, -1.0000000000333333, 0, 0);
     solve (8, -24, 24, -8, 1, 1, 0, 0);  // real solutions: 1
     solve (0, 2, -10, 12, 2, 2, 3, 0);   // real solutions: 2, 3
     solve (0, 1, -1, -20, 2, 5, -4, 0);  // real solutions: 5, -4
