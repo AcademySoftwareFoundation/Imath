@@ -163,7 +163,9 @@ solveNormalizedCubic (T r, T s, T t, T x[3])
             return sign * std::pow (sign * a, T (1) / x);
         };
 
-        T u = real_root (-q / 2 + std::sqrt (D), 3);
+        // Choose the larger radicand in magnitude to avoid cancellation
+        // when computing u, since we divide by it to obtain v.
+        T u = real_root (-q2 - std::copysign (std::sqrt (D), q2), 3);
         T v = -p / (T (3) * u);
 
         x[0] = u + v - r / 3;
