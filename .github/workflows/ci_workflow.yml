@@ -214,21 +214,6 @@ jobs:
             IMATH_TEST_PYTHON: 'OFF' # TODO: "import imath" fails on Windows, please help find why!
             IMATH_TEST_PYBIND11: 'OFF' # TODO: "import pybindimath" fails on Windows, please help find why!
 
-          - build: 6
-            label: msys2-mingw32
-            msystem: MINGW32
-            BUILD_TESTING: 'OFF' # TODO: Imath.testMatrix fails, please help find why!
-            python: 'OFF' # TODO: conan won't build boost.python w/msys2, please help find why!
-            IMATH_TEST_PYBIND11: 'OFF' # TODO: "import pybindimath" fails on Windows, please help find why!
-
-          - build: 7
-            label: msys2-mingw32, static
-            msystem: MINGW32
-            BUILD_SHARED_LIBS: 'OFF'
-            BUILD_TESTING: 'OFF' # TODO: Imath.testMatrix fails, please help find why!
-            python: 'OFF' # TODO: conan won't build boost.python w/msys2, please help find why!
-            IMATH_TEST_PYBIND11: 'OFF' # TODO: "import pybindimath" fails on Windows, please help find why!
-
           - build: 8
             label: msys2-ucrt64
             msystem: UCRT64
