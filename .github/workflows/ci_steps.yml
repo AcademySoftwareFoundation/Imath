@@ -113,14 +113,6 @@ jobs:
           install: git
           pacboy: cc:p cmake:p
 
-      - name: Install python for MINGW32
-        if: inputs.pybind11 == 'ON' && inputs.msystem == 'MINGW32'
-        # Note that MINGW32 requires the x86 architecture
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: '3.9'
-          architecture: 'x86'
-
       - name: Install python for UCRT64
         if: inputs.pybind11 == 'ON' && inputs.msystem == 'UCRT64'
         # Note this requires the msys2 shell
@@ -139,14 +131,8 @@ jobs:
         run: |
           set -x
 
-          # $pythonLocation is set by the setup-python step, only done for MINGW32
-          if [ -n "$pythonLocation" ]; then
-              PYTHON_DIR=$(cygpath -u "$pythonLocation")
-              PYTHON=$PYTHON_DIR/python.exe
-          else
-              PYTHON=$(which python)
-              PYTHON_DIR=$(dirname $PYTHON)
-          fi
+          PYTHON=$(which python)
+          PYTHON_DIR=$(dirname $PYTHON)
 
           echo "PYTHON=$PYTHON" >> $GITHUB_ENV
 
@@ -625,7 +611,7 @@ jobs:
 
       - name: Examples (msys2)
         if: inputs.namespace == '' && inputs.msystem != ''
-        # Confirm the website examples compile and execute w/MINGW32 and UCRT64.
+        # Confirm the website examples compile and execute w/UCRT64.
         # The example code uses the Imath:: namespace explicitly, so they
         # won't work with a custom namespace, so skip the test in that
         # case.
