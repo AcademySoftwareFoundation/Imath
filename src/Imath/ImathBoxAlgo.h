@@ -194,61 +194,7 @@ IMATH_HOSTDEVICE void
 transform (const Box<Vec3<S>>& box, const Matrix44<T>& m, Box<Vec3<S>>& result)
     IMATH_NOEXCEPT
 {
-    if (box.isEmpty () || box.isInfinite ()) { return; }
-
-    //
-    // If the last column of m is (0 0 0 1) then m is an affine
-    // transform, and we use the fast Graphics Gems trick.
-    //
-
-    if (m[0][3] == 0 && m[1][3] == 0 && m[2][3] == 0 && m[3][3] == 1)
-    {
-        for (int i = 0; i < 3; i++)
-        {
-            result.min[i] = result.max[i] = (S) m[3][i];
-
-            for (int j = 0; j < 3; j++)
-            {
-                S a, b;
-
-                a = (S) m[j][i] * box.min[j];
-                b = (S) m[j][i] * box.max[j];
-
-                if (a < b)
-                {
-                    result.min[i] += a;
-                    result.max[i] += b;
-                }
-                else
-                {
-                    result.min[i] += b;
-                    result.max[i] += a;
-                }
-            }
-        }
-
-        return;
-    }
-
-    //
-    // M is a projection matrix.  Do things the naive way:
-    // Transform the eight corners of the box, and find an
-    // axis-parallel box that encloses the transformed corners.
-    //
-
-    Vec3<S> points[8];
-
-    points[0][0] = points[1][0] = points[2][0] = points[3][0] = box.min[0];
-    points[4][0] = points[5][0] = points[6][0] = points[7][0] = box.max[0];
-
-    points[0][1] = points[1][1] = points[4][1] = points[5][1] = box.min[1];
-    points[2][1] = points[3][1] = points[6][1] = points[7][1] = box.max[1];
-
-    points[0][2] = points[2][2] = points[4][2] = points[6][2] = box.min[2];
-    points[1][2] = points[3][2] = points[5][2] = points[7][2] = box.max[2];
-
-    for (int i = 0; i < 8; i++)
-        result.extendBy (points[i] * m);
+    result = transform (box, m);
 }
 
 ///
