@@ -56,6 +56,8 @@ extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.todo',
     'sphinx.ext.viewcode',
+    "sphinx_copybutton",
+    "sphinx_design",
     'breathe',
 ]
 
@@ -159,6 +161,9 @@ pygments_style = 'sphinx'
 
 html_theme = "pydata_sphinx_theme"
 html_theme_options = {
+    "pygments_light_style": "vs",
+    "pygments_dark_style": "monokai",
+    "header_links_before_dropdown": 9,
     "icon_links": [
         {
             "name": "GitHub",
@@ -172,8 +177,13 @@ html_theme_options = {
         "image_dark": "images/imath-logo-white.png",
         "text": "",
     },
-    "navbar_end": ["navbar-icon-links"],
+    "navbar_start": ["navbar-logo"],
+    "navbar_center": ["navbar-nav"],
+    "navbar_end": ["theme-switcher", "navbar-icon-links"],
 }
+
+# for the copy button to work properly
+copybutton_exclude = '.linenos, .gp, .go'
 
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the
