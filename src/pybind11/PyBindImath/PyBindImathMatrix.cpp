@@ -364,6 +364,7 @@ register_matrix33(py::module& module, const char * name)
         .def("extractScaling", [](const Matrix& self, Vec2<T> &dst, int exc) { extractScaling(self, dst, exc); }, py::arg("dst"), py::arg("exc") = 1)
 
         .def("outerProduct", [](Matrix& self, Vec3<T>& a, Vec3<T>& b) { self = outerProduct(a, b); })
+        .def("outer", [](Matrix& self, Vec3<T>& a, Vec3<T>& b) { self = outer(a, b); })
         .def("extractScalingAndShear", [](Matrix& self, Vec2<T> &dstScl, Vec2<T> &dstShr, int exc)
             {
                 T dstShrTmp;
@@ -490,7 +491,24 @@ register_matrix44(py::module& module, const char * name)
             }, py::arg("s"), py::arg("h"), py::arg("r"), py::arg("t"), py::arg("exc") = 1)
         .def("extractScaling", [](const Matrix& self, Vec &dst, int exc) { extractScaling(self, dst, exc); }, py::arg("dst"), py::arg("exc") = 1)
 
-        .def("outerProduct", [](Matrix& self, Vec4<T>& a, Vec4<T>& b) { self = outerProduct(a, b); })
+        .def("outerProduct", [](Matrix& self, Vec4<T>& a, Vec4<T>& b)
+            {
+                // Keep the released result: this calls the deprecated function on purpose.
+#if defined(__clang__) || defined(__GNUC__)
+#    pragma GCC diagnostic push
+#    pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#elif defined(_MSC_VER)
+#    pragma warning(push)
+#    pragma warning(disable : 4996)
+#endif
+                self = outerProduct(a, b);
+#if defined(__clang__) || defined(__GNUC__)
+#    pragma GCC diagnostic pop
+#elif defined(_MSC_VER)
+#    pragma warning(pop)
+#endif
+            })
+        .def("outer", [](Matrix& self, Vec4<T>& a, Vec4<T>& b) { self = outer(a, b); })
         .def("extractScalingAndShear", [](Matrix& self, Vec &dstScl, Vec &dstShr, int exc)
             {
                 extractScalingAndShear(self, dstScl, dstShr, exc);

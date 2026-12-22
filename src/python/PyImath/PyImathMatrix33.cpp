@@ -306,6 +306,14 @@ outerProduct33(Matrix33<T> &mat, const Vec3<T> &a, const Vec3<T> &b)
 }
 
 template <class T>
+void
+outer33(Matrix33<T> &mat, const Vec3<T> &a, const Vec3<T> &b)
+{
+    MATH_EXC_ON;
+    mat = IMATH_NAMESPACE::outer(a,b);
+}
+
+template <class T>
 static void
 extractScalingAndShear33(Matrix33<T> &mat, Vec2<T> &dstScl, Vec2<T> &dstShr, int exc = 1)
 {
@@ -798,6 +806,7 @@ BOOST_PYTHON_FUNCTION_OVERLOADS(removeScalingAndShear33_overloads, removeScaling
 BOOST_PYTHON_FUNCTION_OVERLOADS(sansScaling33_overloads, sansScaling33, 1, 2)
 BOOST_PYTHON_FUNCTION_OVERLOADS(sansScalingAndShear33_overloads, sansScalingAndShear33, 1, 2)
 BOOST_PYTHON_FUNCTION_OVERLOADS(outerProduct33_overloads, outerProduct33, 3, 3);
+BOOST_PYTHON_FUNCTION_OVERLOADS(outer33_overloads, outer33, 3, 3);
 
 template <class T>
 static Matrix33<T> * Matrix3_tuple_constructor(const tuple &t0, const tuple &t1, const tuple &t2)
@@ -948,6 +957,9 @@ register_Matrix33()
          .def("outerProduct", &outerProduct33<T>, outerProduct33_overloads(
               "M.outerProduct(Va,Vb) -- "
                   "Performs the outer product, or tensor product, of two 3D vectors, Va and Vb"))
+         .def("outer", &outer33<T>, outer33_overloads(
+              "M.outer(Va,Vb) -- "
+                  "Sets M to the outer product of two 3D vectors, Va and Vb: M[i][j] = Va[i] * Vb[j]"))
 
          .def("extractScalingAndShear", &extractScalingAndShear33<T>, extractScalingAndShear33_overloads("extract scaling"))
         .def("singularValueDecomposition", &singularValueDecomposition33<T>, 

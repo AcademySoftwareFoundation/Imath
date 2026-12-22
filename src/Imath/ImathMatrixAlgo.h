@@ -249,8 +249,16 @@ template <class T>
 bool checkForZeroScaleInRow (const T& scl, const Vec3<T>& row, bool exc = true);
 
 /// Return the 4x4 outer product two 4-vectors
+///
+/// @deprecated The `[1][3]` and `[2][3]` entries are `a.x * b.w`
+/// instead of `a.y * b.w` and `a.z * b.w`. Use `outer` instead.
 template <class T>
+IMATH_DEPRECATED ("[1][3] and [2][3] are computed incorrectly; use outer")
 Matrix44<T> outerProduct (const Vec4<T>& a, const Vec4<T>& b);
+
+/// Return the 4x4 outer product of two 4-vectors, `m[i][j] = a[i] * b[j]`
+template <class T>
+Matrix44<T> outer (const Vec4<T>& a, const Vec4<T>& b);
 
 ///
 /// Return a 4x4 matrix that rotates the vector `fromDirection` to `toDirection`
@@ -441,6 +449,10 @@ bool checkForZeroScaleInRow (const T& scl, const Vec2<T>& row, bool exc = true);
 /// Return the 3xe outer product two 3-vectors
 template <class T>
 Matrix33<T> outerProduct (const Vec3<T>& a, const Vec3<T>& b);
+
+/// Return the 3x3 outer product of two 3-vectors, `m[i][j] = a[i] * b[j]`
+template <class T>
+Matrix33<T> outer (const Vec3<T>& a, const Vec3<T>& b);
 
 //------------------------------
 // Implementation for 4x4 Matrix
@@ -918,6 +930,29 @@ outerProduct (const Vec4<T>& a, const Vec4<T>& b)
         a.z * b.y,
         a.z * b.z,
         a.x * b.w,
+        a.w * b.x,
+        a.w * b.y,
+        a.w * b.z,
+        a.w * b.w);
+}
+
+template <class T>
+Matrix44<T>
+outer (const Vec4<T>& a, const Vec4<T>& b)
+{
+    return Matrix44<T> (
+        a.x * b.x,
+        a.x * b.y,
+        a.x * b.z,
+        a.x * b.w,
+        a.y * b.x,
+        a.y * b.y,
+        a.y * b.z,
+        a.y * b.w,
+        a.z * b.x,
+        a.z * b.y,
+        a.z * b.z,
+        a.z * b.w,
         a.w * b.x,
         a.w * b.y,
         a.w * b.z,
@@ -1405,6 +1440,22 @@ checkForZeroScaleInRow (const T& scl, const Vec2<T>& row, bool exc /* = true */)
 template <class T>
 Matrix33<T>
 outerProduct (const Vec3<T>& a, const Vec3<T>& b)
+{
+    return Matrix33<T> (
+        a.x * b.x,
+        a.x * b.y,
+        a.x * b.z,
+        a.y * b.x,
+        a.y * b.y,
+        a.y * b.z,
+        a.z * b.x,
+        a.z * b.y,
+        a.z * b.z);
+}
+
+template <class T>
+Matrix33<T>
+outer (const Vec3<T>& a, const Vec3<T>& b)
 {
     return Matrix33<T> (
         a.x * b.x,

@@ -266,6 +266,14 @@ extractAndRemoveScalingAndShear44(Matrix44<T> &mat, Vec3<T> &dstScl, Vec3<T> &ds
 
 template <class T>
 static void
+outer44(Matrix44<T> &mat, const Vec4<T> &a, const Vec4<T> &b)
+{
+    MATH_EXC_ON;
+    mat = IMATH_NAMESPACE::outer(a,b);
+}
+
+template <class T>
+static void
 extractEulerXYZ(Matrix44<T> &mat, IMATH_NAMESPACE::Vec3<T> &dst)
 {
     MATH_EXC_ON;
@@ -897,6 +905,7 @@ BOOST_PYTHON_FUNCTION_OVERLOADS(removeScaling44_overloads, removeScaling44, 1, 2
 BOOST_PYTHON_FUNCTION_OVERLOADS(removeScalingAndShear44_overloads, removeScalingAndShear44, 1, 2)
 BOOST_PYTHON_FUNCTION_OVERLOADS(sansScaling44_overloads, sansScaling44, 1, 2)
 BOOST_PYTHON_FUNCTION_OVERLOADS(sansScalingAndShear44_overloads, sansScalingAndShear44, 1, 2)
+BOOST_PYTHON_FUNCTION_OVERLOADS(outer44_overloads, outer44, 3, 3)
 
 template <class T>
 static Matrix44<T> * Matrix4_tuple_constructor(const tuple &t0, const tuple &t1, const tuple &t2, const tuple &t3)
@@ -1054,6 +1063,9 @@ register_Matrix44()
              "is thrown. "))
                 
         .def("extractScaling", &extractScaling44<T>, extractScaling44_overloads("extract scaling"))
+        .def("outer", &outer44<T>, outer44_overloads(
+             "M.outer(Va,Vb) -- "
+                 "Sets M to the outer product of two 4D vectors, Va and Vb: M[i][j] = Va[i] * Vb[j]"))
         .def("extractScalingAndShear", &extractScalingAndShear44<T>, extractScalingAndShear44_overloads("extract scaling"))
         .def("singularValueDecomposition", &singularValueDecomposition44<T>, 
              "Decomposes the matrix using the singular value decomposition (SVD) into three\n"
