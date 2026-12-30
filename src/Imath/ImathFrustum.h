@@ -821,8 +821,9 @@ template <class T>
 IMATH_CONSTEXPR14 long
 Frustum<T>::DepthToZExc (T depth, long zmin, long zmax) const
 {
-    long zdiff        = zmax - zmin;
-    T    farMinusNear = _farPlane - _nearPlane;
+    double zdiff        = double (zmax) - double (zmin);
+    T      farMinusNear = _farPlane - _nearPlane;
+    T      Zp           = T (0);
 
     if (_orthographic)
     {
@@ -837,8 +838,7 @@ Frustum<T>::DepthToZExc (T depth, long zmin, long zmax) const
                                      "are too close to each other");
         }
 
-        T Zp = -farPlusNear / farMinusNear;
-        return long (0.5 * (Zp + 1) * zdiff) + zmin;
+        Zp = -farPlusNear / farMinusNear;
     }
     else
     {
@@ -862,9 +862,30 @@ Frustum<T>::DepthToZExc (T depth, long zmin, long zmax) const
                                      "are too close to each other");
         }
 
-        T Zp = farPlusNear / farMinusNear;
-        return long (0.5 * (Zp + 1) * zdiff) + zmin;
+        Zp = farPlusNear / farMinusNear;
     }
+
+    const double scaled  = 0.5 * (double (Zp) + 1.0) * zdiff;
+    const double minLong = double (std::numeric_limits<long>::min ());
+    const double maxLong =
+        sizeof (long) >= 8
+            ? 9223372036854774784.0
+            : double (std::numeric_limits<long>::max ());
+    if (!(scaled >= minLong && scaled <= maxLong))
+    {
+        throw std::domain_error ("Bad call to DepthToZ function: "
+                                 "computed z value is out of range");
+    }
+
+    const long offset = long (scaled);
+    if ((zmin > 0 && offset > std::numeric_limits<long>::max () - zmin) ||
+        (zmin < 0 && offset < std::numeric_limits<long>::min () - zmin))
+    {
+        throw std::domain_error ("Bad call to DepthToZ function: "
+                                 "computed z value is out of range");
+    }
+
+    return offset + zmin;
 }
 
 template <class T>
