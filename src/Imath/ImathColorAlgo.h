@@ -174,11 +174,16 @@ rgb2packed (const Vec3<T>& c) IMATH_NOEXCEPT
     }
     else
     {
-        // clang-format off
-	return (  (PackedColor) (c.x * 255)		|
-		(((PackedColor) (c.y * 255)) << 8)	|
-		(((PackedColor) (c.z * 255)) << 16)	| 0xFF000000 );
-        // clang-format on
+        PackedColor r = (c.x >= T (1))
+                            ? PackedColor (255)
+                            : (c.x > T (0) ? (PackedColor) (c.x * 255) : PackedColor (0));
+        PackedColor g = (c.y >= T (1))
+                            ? PackedColor (255)
+                            : (c.y > T (0) ? (PackedColor) (c.y * 255) : PackedColor (0));
+        PackedColor b = (c.z >= T (1))
+                            ? PackedColor (255)
+                            : (c.z > T (0) ? (PackedColor) (c.z * 255) : PackedColor (0));
+        return (r | (g << 8) | (b << 16) | 0xFF000000);
     }
 }
 
@@ -200,12 +205,19 @@ rgb2packed (const Color4<T>& c) IMATH_NOEXCEPT
     }
     else
     {
-        // clang-format off
-	return (  (PackedColor) (c.r * 255)		|
-		(((PackedColor) (c.g * 255)) << 8)	|
-		(((PackedColor) (c.b * 255)) << 16)	|
-		(((PackedColor) (c.a * 255)) << 24));
-        // clang-format on
+        PackedColor r = (c.r >= T (1))
+                            ? PackedColor (255)
+                            : (c.r > T (0) ? (PackedColor) (c.r * 255) : PackedColor (0));
+        PackedColor g = (c.g >= T (1))
+                            ? PackedColor (255)
+                            : (c.g > T (0) ? (PackedColor) (c.g * 255) : PackedColor (0));
+        PackedColor b = (c.b >= T (1))
+                            ? PackedColor (255)
+                            : (c.b > T (0) ? (PackedColor) (c.b * 255) : PackedColor (0));
+        PackedColor a = (c.a >= T (1))
+                            ? PackedColor (255)
+                            : (c.a > T (0) ? (PackedColor) (c.a * 255) : PackedColor (0));
+        return (r | (g << 8) | (b << 16) | (a << 24));
     }
 }
 
